@@ -70,9 +70,44 @@
         </div>
 
         <div class="field">
-          <label for="pBody">正文</label>
-          <textarea id="pBody" name="body" rows="10" placeholder="空行分段。以「## 」开头是小标题，「> 」是引用，「- 」是列表项。"></textarea>
-          <p class="hint">空行分段 · <code>## 小标题</code> · <code>&gt; 引用</code> · <code>- 列表</code></p>
+          <div class="field-head">
+            <label for="pBody">正文</label>
+            <div class="media-tools">
+              <button class="tool-btn" type="button" id="addImageBtn">＋ 图片</button>
+              <button class="tool-btn" type="button" id="addVideoBtn">＋ 视频</button>
+            </div>
+          </div>
+
+          <div class="media-panel" id="mediaPanel" hidden>
+            <div class="media-panel-head">
+              <strong id="mediaTitle">插入图片</strong>
+              <button class="panel-close" type="button" id="mediaClose" aria-label="关闭">×</button>
+            </div>
+
+            <div class="field">
+              <label for="mediaFile" id="mediaFileLabel">选择本地图片</label>
+              <input id="mediaFile" type="file" accept="image/*">
+              <p class="hint" id="mediaFileHint">图片会自动压缩尺寸后写入正文</p>
+            </div>
+
+            <div class="field">
+              <label for="mediaUrl">或填写链接</label>
+              <div class="media-url-row">
+                <input id="mediaUrl" type="url" placeholder="https://example.com/photo.jpg">
+                <button class="primary-btn small" type="button" id="mediaInsertUrl">插入</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="mediaCaption">说明文字 <span class="label-hint">选填</span></label>
+              <input id="mediaCaption" type="text" maxlength="60" placeholder="显示在图片或视频下方的说明">
+            </div>
+
+            <p class="form-msg" id="mediaMsg"></p>
+          </div>
+
+          <textarea id="pBody" name="body" rows="10" placeholder="空行分段。以「## 」开头是小标题，「> 」是引用，「- 」是列表项；图片和视频用上方按钮插入。"></textarea>
+          <p class="hint">空行分段 · <code>## 小标题</code> · <code>&gt; 引用</code> · <code>- 列表</code> · 图片/视频用上方按钮插入</p>
         </div>
 
         <div class="form-actions">

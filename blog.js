@@ -55,7 +55,25 @@
     return now.getFullYear() + "-" + month + "-" + day;
   }
 
-  /* 极简正文排版：空行分段，支持 ## 小标题、> 引用、- 列表 */
+  /* 极简正文排版：空行分段，支持 ## 小标题、> 引用、- 列表、图片与视频 */
+  function safeSrc(url) {
+    return /^(https?:\/\/|data:image\/|data:video\/)/i.test(url) ? url : "";
+  }
+
+  function mediaHtml(kind, src, caption) {
+    var cap = caption ? "<figcaption>" + escapeHtml(caption) + "</figcaption>" : "";
+    if (kind === "video") {
+      return (
+        '<figure class="media-figure"><video controls preload="metadata" playsinline src="' +
+        escapeHtml(src) + '"></video>' + cap + "</figure>"
+      );
+    }
+    return (
+      '<figure class="media-figure"><img src="' + escapeHtml(src) +
+      '" alt="' + escapeHtml(caption) + '" loading="lazy">' + cap + "</figure>"
+    );
+  }
+
   function renderBody(text) {
     var blocks = String(text || "").split(/\n{2,}/);
     var html = [];
@@ -63,6 +81,24 @@
     blocks.forEach(function (block) {
       block = block.trim();
       if (!block) return;
+
+      var imageMatch = /^!\[([^\]]*)\]\((\S+)\)$/.exec(block);
+      if (imageMatch) {
+        var imageSrc = safeSrc(imageMatch[2]);
+        if (imageSrc) {
+          html.push(mediaHtml("image", imageSrc, imageMatch[1].trim()));
+          return;
+        }
+      }
+
+      var videoMatch = /^@\[([^\]]*)\]\((\S+)\)$/.exec(block);
+      if (videoMatch) {
+        var videoSrc = safeSrc(videoMatch[2]);
+        if (videoSrc) {
+          html.push(mediaHtml("video", videoSrc, videoMatch[1].trim()));
+          return;
+        }
+      }
 
       if (block.indexOf("## ") === 0) {
         html.push("<h2>" + escapeHtml(block.slice(3).trim()) + "</h2>");
@@ -101,6 +137,42 @@
     });
 
     return html.join("");
+  }
+
+  /* 本地图片压缩为 data URL，避免超出浏览器存储 */
+  function compressImage(file, done) {
+    var reader = new FileReader();
+
+    reader.onload = function () {
+      var image = new Image();
+
+      image.onload = function () {
+        var maxSide = 1280;
+        var scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.round(image.width * scale);
+        canvas.height = Math.round(image.height * scale);
+        canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+
+        var dataUrl = canvas.toDataURL("image/webp", 0.82);
+        if (dataUrl.indexOf("data:image/webp") !== 0) {
+          dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        }
+        done(dataUrl);
+      };
+
+      image.onerror = function () {
+        done(null);
+      };
+
+      image.src = reader.result;
+    };
+
+    reader.onerror = function () {
+      done(null);
+    };
+
+    reader.readAsDataURL(file);
   }
 
   /* ---------- 数据接口 ---------- */
@@ -363,6 +435,153 @@
       if (message) message.textContent = "已发布《" + result.post.title + "》";
       renderAdmin();
     });
+
+    /* ---- 正文插入图片 / 视频 ---- */
+    var bodyInput = document.getElementById("pBody");
+    var panel = document.getElementById("mediaPanel");
+    var mediaMode = "image";
+    var caret = null;
+
+    function mediaMessage(text) {
+      var el = document.getElementById("mediaMsg");
+      if (el) el.textContent = text || "";
+    }
+
+    function insertSnippet(snippet) {
+      var value = bodyInput.value;
+      var pos = typeof caret === "number" && caret <= value.length ? caret : value.length;
+      var before = value.slice(0, pos);
+      var after = value.slice(pos);
+      var prefix = !before ? "" : /\n{2,}$/.test(before) ? "" : /\n$/.test(before) ? "\n" : "\n\n";
+      var suffix = !after ? "" : /^\n{2,}/.test(after) ? "" : /^\n/.test(after) ? "\n" : "\n\n";
+
+      bodyInput.value = before + prefix + snippet + suffix + after;
+      caret = (before + prefix + snippet).length;
+      bodyInput.focus();
+      bodyInput.setSelectionRange(caret, caret);
+    }
+
+    function openPanel(mode) {
+      if (!panel) return;
+      mediaMode = mode;
+
+      var fileInput = document.getElementById("mediaFile");
+      fileInput.value = "";
+      fileInput.accept = mode === "image" ? "image/*" : "video/*";
+
+      document.getElementById("mediaTitle").textContent = mode === "image" ? "插入图片" : "插入视频";
+      document.getElementById("mediaFileLabel").textContent = mode === "image" ? "选择本地图片" : "选择本地视频（≤ 3 MB）";
+      document.getElementById("mediaFileHint").textContent =
+        mode === "image"
+          ? "图片会自动压缩尺寸后写入正文"
+          : "本地视频仅建议 3 MB 以内，更大的视频请填写链接";
+      document.getElementById("mediaUrl").placeholder =
+        mode === "image" ? "https://example.com/photo.jpg" : "https://example.com/clip.mp4";
+
+      mediaMessage("");
+      panel.hidden = false;
+    }
+
+    function rememberCaret() {
+      caret = bodyInput.selectionStart;
+    }
+
+    var imageBtn = document.getElementById("addImageBtn");
+    if (imageBtn) {
+      imageBtn.addEventListener("click", function () {
+        rememberCaret();
+        openPanel("image");
+      });
+    }
+
+    var videoBtn = document.getElementById("addVideoBtn");
+    if (videoBtn) {
+      videoBtn.addEventListener("click", function () {
+        rememberCaret();
+        openPanel("video");
+      });
+    }
+
+    var closeBtn = document.getElementById("mediaClose");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        panel.hidden = true;
+      });
+    }
+
+    if (bodyInput) {
+      bodyInput.addEventListener("keyup", rememberCaret);
+      bodyInput.addEventListener("click", rememberCaret);
+    }
+
+    if (panel) {
+      document.getElementById("mediaFile").addEventListener("change", function () {
+        var file = this.files && this.files[0];
+        if (!file) return;
+
+        var caption = document.getElementById("mediaCaption").value.trim();
+
+        if (mediaMode === "image") {
+          if (file.type.indexOf("image/") !== 0) {
+            mediaMessage("请选择图片文件");
+            return;
+          }
+
+          mediaMessage("正在处理图片…");
+          compressImage(file, function (dataUrl) {
+            if (!dataUrl) {
+              mediaMessage("图片处理失败，换一张试试");
+              return;
+            }
+            if (dataUrl.length > 1600000) {
+              mediaMessage("图片压缩后仍然偏大，请换更小的图片或改用链接");
+              return;
+            }
+            insertSnippet("![" + caption + "](" + dataUrl + ")");
+            mediaMessage("图片已插入正文");
+          });
+          return;
+        }
+
+        if (file.type.indexOf("video/") !== 0) {
+          mediaMessage("请选择视频文件");
+          return;
+        }
+        if (file.size > 3145728) {
+          mediaMessage("视频超过 3 MB，请改用视频链接");
+          return;
+        }
+
+        var reader = new FileReader();
+        reader.onload = function () {
+          insertSnippet("@[" + caption + "](" + reader.result + ")");
+          mediaMessage("视频已插入正文");
+        };
+        reader.onerror = function () {
+          mediaMessage("读取视频失败");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("mediaInsertUrl").addEventListener("click", function () {
+        var urlInput = document.getElementById("mediaUrl");
+        var url = urlInput.value.trim();
+        var caption = document.getElementById("mediaCaption").value.trim();
+
+        if (!url) {
+          mediaMessage("请填写图片或视频链接");
+          return;
+        }
+        if (!/^https?:\/\//i.test(url)) {
+          mediaMessage("链接需要以 http:// 或 https:// 开头");
+          return;
+        }
+
+        insertSnippet((mediaMode === "image" ? "![" : "@[") + caption + "](" + url + ")");
+        urlInput.value = "";
+        mediaMessage(mediaMode === "image" ? "图片已插入正文" : "视频已插入正文");
+      });
+    }
 
     host.addEventListener("click", function (event) {
       var button = event.target.closest("button[data-action]");

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慢一点的界面：动效的克制美学 · 拾光手记</title>
+<meta name="description" content="动效不是装饰，而是信息的时间维度。谈界面过渡中的克制与节奏。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-dot"></span>
+      <span class="brand-name">拾光手记</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="index.html#posts" class="active">文章</a>
+      <a href="about.html">关于</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅主题">
+      <span class="icon-sun">☀</span><span class="icon-moon">☾</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="article">
+    <a class="back-link" href="index.html">← 返回首页</a>
+
+    <header class="article-header">
+      <span class="tag">设计</span>
+      <h1>慢一点的界面：动效的克制美学</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-18">2026-12-18</time>
+        <span>·</span>
+        <span>约 7 分钟阅读</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+      <p>我最近在整理自己用过超过三年的几个工具，发现它们有一个共同的性格：都不着急。点击之后，界面会给你一点点时间，让上一个状态自然退场，再让下一个状态从容登场。这种"慢"不是性能问题，而是一种设计判断。</p>
+
+      <p>而在同一周里，我也试用了几款新上线的应用。它们的每一次转场都在尖叫：看这里、看我、我正在发生。三分钟后我关掉了它们，不是因为功能不好，而是因为累。</p>
+
+      <h2>动效的本质是时间上的标点</h2>
+
+      <p>如果把界面比作句子，动效就是标点符号。逗号让人换气，句号让人停住，破折号制造悬念。没人会因为一段话里没有标点而读不懂，但满篇感叹号的文字，一定会让读者失去耐心。</p>
+
+      <blockquote>
+        <p>动效不是用来展示的，而是用来解释的：解释元素从哪里来，到哪里去，以及现在发生了什么。</p>
+      </blockquote>
+
+      <p>所以判断一个动效是否值得存在，我通常只问三个问题：</p>
+
+      <ul>
+        <li>它是否解释了某个空间关系？比如列表项展开成详情页。</li>
+        <li>它是否提示了某种因果？比如提交成功后的确认反馈。</li>
+        <li>如果把它删掉，用户会不会短暂地"迷路"？</li>
+      </ul>
+
+      <p>三个问题都答"否"的动效，大概率只是装饰。</p>
+
+      <h2>时长与缓动：两个容易被忽略的变量</h2>
+
+      <p>行业里有一份流传很广的经验值：小元素位移 150 到 200 毫秒，中等面积的状态切换 250 到 300 毫秒，全屏转场不超过 400 毫秒。但比数值更重要的是缓动曲线。</p>
+
+      <p>线性缓动会让物体看起来像机器人在搬运，而带一点"先快后慢"的曲线会让动作带上重量感。这也是为什么很多设计系统会单独定义两套曲线：一套用于进入，起步快、收尾稳；一套用于离开，起步缓、退场快。</p>
+
+      <pre><code>/* 进入：快起步，慢收尾 */
+--ease-enter: cubic-bezier(0.2, 0, 0, 1);
+
+/* 离开：慢起步，快收尾 */
+--ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+/* 常用过渡 */
+transition: transform 220ms var(--ease-enter),
+            opacity 220ms var(--ease-enter);</code></pre>
+
+      <p>这段代码本身没什么特别，特别的是它服务的目标：让用户的注意力始终落在内容上，而不是动画上。</p>
+
+      <h2>克制不等于没有</h2>
+
+      <p>有一类极简主义者主张完全去掉动效，我认为这是另一种偷懒。没有过渡的界面像一扇突然换掉场景的窗，用户需要重新建立空间认知，认知成本被悄悄转移到了别处。</p>
+
+      <p>真正的克制是：该快的时候极快，该慢的时候允许慢。打开一个菜单，应该在一眨眼内完成；而一个模态窗口的关闭，可以多留一百毫秒，让用户确认自己确实想离开。</p>
+
+      <hr>
+
+      <p>写到这里，我想到一个更朴素的判断标准：好的动效，用户不会记住它，只会记住事情进行得很顺利。而糟糕的动效，用户会记住那三秒的等待，并且从此对产品保持警惕。</p>
+
+      <p>所以我们追求的并不是"更炫"，而是"更少被注意到"。这大概是设计里最反直觉、也最难做到的一件事。</p>
+    </div>
+
+    <footer class="article-foot">
+      <div class="post-nav">
+        <a href="post-city-time.html" class="prev">
+          <span>上一篇</span>
+          <strong>城市里的第三种时间</strong>
+        </a>
+        <a href="post-complexity.html" class="next">
+          <span>下一篇</span>
+          <strong>把复杂留给自己</strong>
+        </a>
+      </div>
+    </footer>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> 拾光手记 · 由个人维护</span>
+    <span>写于杭州 · <a href="about.html">关于本站</a></span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

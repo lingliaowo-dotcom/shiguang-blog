@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把复杂留给自己 · 拾光手记</title>
+<meta name="description" content="抽象的意义不是减少代码量，而是把变化关进一个足够小的房间。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-dot"></span>
+      <span class="brand-name">拾光手记</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="index.html#posts" class="active">文章</a>
+      <a href="about.html">关于</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅主题">
+      <span class="icon-sun">☀</span><span class="icon-moon">☾</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="article">
+    <a class="back-link" href="index.html">← 返回首页</a>
+
+    <header class="article-header">
+      <span class="tag">工程</span>
+      <h1>把复杂留给自己</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-09">2026-12-09</time>
+        <span>·</span>
+        <span>约 9 分钟阅读</span>
+      </div>
+    </header>
+
+    <div class="article-body">
+      <p>刚工作时，我最喜欢写"聪明"的代码：一行里嵌套三个高阶函数，用闭包藏住状态，用递归替代循环。它们看起来很美，像解法题的标准答案。直到某次线上事故，我在凌晨三点盯着自己三个月前写的四十行"艺术品"，完全想不起它为什么要在第五行对数组做一次倒序。</p>
+
+      <p>从那之后，我对代码的审美变了。</p>
+
+      <h2>抽象的目的不是更短</h2>
+
+      <p>很多人把抽象理解为"减少重复代码"，于是只要出现第二次相似逻辑，就立刻抽取一个函数。结果往往得到一堆名字含糊、参数臃肿的中间层，读代码时需要跳三次才能知道它到底做了什么。</p>
+
+      <blockquote>
+        <p>抽象的真正价值是划定边界：让"会变化的部分"和"不变化的部分"分开，让修改只发生在一个地方。</p>
+      </blockquote>
+
+      <p>判断一次抽象是否成立，我用的标准是：如果需求变化，我需要改几处？如果答案是一处，而且那一处足够小、足够容易被找到，抽象就是对的。如果改一处会引发三处连带修改，那只是把复杂度藏了起来，而不是消除。</p>
+
+      <h2>显式胜过隐式</h2>
+
+      <p>隐式魔法是另一类常见的陷阱，尤其在框架生态里。自动注入、装饰器、动态代理，它们让调用方看起来干净，却让问题追查变得艰难——你不知道某段逻辑是什么时候被谁悄悄执行的。</p>
+
+      <p>我更倾向于这种写法：把依赖写进参数，把副作用写在明处，把配置放在调用点附近。</p>
+
+      <pre><code>// 隐式：读的人需要去别处找上下文
+await save(user);
+
+// 显式：一眼能看出发生了什么
+await save(user, { notify: true, auditLog: true });</code></pre>
+
+      <p>第二行多写了十来个字符，但省下了未来某个陌生同事二十分钟的追踪时间。这笔账通常是划算的。</p>
+
+      <h2>可预测性是一种礼貌</h2>
+
+      <p>我越来越觉得，工程能力的高低不体现在写了多少代码，而体现在别人接手时有多安心。一个可预测的系统有这样的特征：同样的输入总是得到同样的输出，出错时抛出明确的错误，边界条件要么被处理要么被显式拒绝。</p>
+
+      <ul>
+        <li>函数名说明它做什么，不说明它"顺便"做什么。</li>
+        <li>状态尽可能少，能推导出来的就不要存。</li>
+        <li>失败要大声，不要返回一个看起来正常的空值。</li>
+        <li>依赖方向保持单向，避免模块之间互相知道彼此的细节。</li>
+      </ul>
+
+      <h2>写给三个月后的自己</h2>
+
+      <p>有个很实用的思维实验：假设三个月后的你，在没有任何上下文的情况下读这段代码，能否在五分钟内回答三个问题——它做什么、它依赖什么、改它会影响什么。</p>
+
+      <p>如果不能，问题不在能力，而在表达。代码首先是写给人读的，其次才是给机器执行的。机器不在乎你的命名、分层和注释，但接手的人在乎。</p>
+
+      <hr>
+
+      <p>所以现在写代码，我会刻意让结构显得"平一点"：少一点技巧，多一点直白；少一点隐式跳转，多一点顺序阅读。把复杂留给自己，把清晰留给读者——这大概是这份工作里最长期主义的做法。</p>
+    </div>
+
+    <footer class="article-foot">
+      <div class="post-nav">
+        <a href="post-slow-interface.html" class="prev">
+          <span>上一篇</span>
+          <strong>慢一点的界面：动效的克制美学</strong>
+        </a>
+        <a href="post-city-time.html" class="next">
+          <span>下一篇</span>
+          <strong>城市里的第三种时间</strong>
+        </a>
+      </div>
+    </footer>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> 拾光手记 · 由个人维护</span>
+    <span>写于杭州 · <a href="about.html">关于本站</a></span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

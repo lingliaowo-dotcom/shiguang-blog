@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文章 · 拾光手记</title>
+<meta name="description" content="拾光手记文章详情。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-dot"></span>
+      <span class="brand-name">拾光手记</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="index.html#posts" class="active">文章</a>
+      <a href="about.html">关于</a>
+      <a href="admin.html">管理</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅主题">
+      <span class="icon-sun">☀</span><span class="icon-moon">☾</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="article" id="postView"></article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> 拾光手记 · 由个人维护</span>
+    <span>写于杭州 · <a href="about.html">关于本站</a> · <a href="admin.html">文章管理</a></span>
+  </div>
+</footer>
+
+<script src="posts-data.js"></script>
+<script src="blog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文章管理 · 拾光手记</title>
+<meta name="description" content="新增与删除文章。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-dot"></span>
+      <span class="brand-name">拾光手记</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="index.html#posts">文章</a>
+      <a href="about.html">关于</a>
+      <a href="admin.html" class="active">管理</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅主题">
+      <span class="icon-sun">☀</span><span class="icon-moon">☾</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="admin">
+    <div class="admin-head">
+      <div>
+        <p class="eyebrow">内容管理</p>
+        <h1>文章管理</h1>
+        <p class="lede">新增的文章会立刻出现在首页列表里；删除是永久操作，删除后不会再出现，也无法恢复。文章保存在当前浏览器中。</p>
+      </div>
+      <a class="back-link" href="index.html">← 查看站点</a>
+    </div>
+
+    <div class="admin-grid">
+
+      <form class="panel-card" id="postForm" novalidate>
+        <h2 class="panel-card-title">新增文章</h2>
+
+        <div class="field">
+          <label for="pTitle">标题</label>
+          <input id="pTitle" name="title" type="text" maxlength="60" placeholder="例如：把复杂留给自己" autocomplete="off">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="pTag">分类</label>
+            <select id="pTag" name="tag">
+              <option value="设计">设计</option>
+              <option value="工程">工程</option>
+              <option value="随笔">随笔</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pDate">日期</label>
+            <input id="pDate" name="date" type="date">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pExcerpt">摘要 <span class="label-hint">选填</span></label>
+          <textarea id="pExcerpt" name="excerpt" rows="2" maxlength="120" placeholder="一句话概括这篇文章"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="pBody">正文</label>
+          <textarea id="pBody" name="body" rows="10" placeholder="空行分段。以「## 」开头是小标题，「> 」是引用，「- 」是列表项。"></textarea>
+          <p class="hint">空行分段 · <code>## 小标题</code> · <code>&gt; 引用</code> · <code>- 列表</code></p>
+        </div>
+
+        <div class="form-actions">
+          <button class="primary-btn" type="submit">发布文章</button>
+          <span class="form-msg" id="formMsg"></span>
+        </div>
+      </form>
+
+      <section class="panel-card">
+        <h2 class="panel-card-title">文章列表</h2>
+        <p class="stat" id="postStat"></p>
+        <div id="adminList"></div>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> 拾光手记 · 由个人维护</span>
+    <span>写于杭州 · <a href="index.html">返回首页</a></span>
+  </div>
+</footer>
+
+<script src="posts-data.js"></script>
+<script src="blog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

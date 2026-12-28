@@ -139,7 +139,7 @@
     return html.join("");
   }
 
-  /* 本地图片压缩为 data URL，避免超出浏览器存储 */
+  /* 本地图片压缩为 data URL，自动多次降质以适配浏览器存储 */
   function compressImage(file, done) {
     var reader = new FileReader();
 
@@ -147,18 +147,29 @@
       var image = new Image();
 
       image.onload = function () {
-        var maxSide = 1280;
-        var scale = Math.min(1, maxSide / Math.max(image.width, image.height));
-        var canvas = document.createElement("canvas");
-        canvas.width = Math.round(image.width * scale);
-        canvas.height = Math.round(image.height * scale);
-        canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+        var attempts = [
+          { maxSide: 1280, quality: 0.82 },
+          { maxSide: 960, quality: 0.72 },
+          { maxSide: 720, quality: 0.62 }
+        ];
+        var result = null;
 
-        var dataUrl = canvas.toDataURL("image/webp", 0.82);
-        if (dataUrl.indexOf("data:image/webp") !== 0) {
-          dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        for (var i = 0; i < attempts.length; i++) {
+          var scale = Math.min(1, attempts[i].maxSide / Math.max(image.width, image.height));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+
+          var dataUrl = canvas.toDataURL("image/webp", attempts[i].quality);
+          if (dataUrl.indexOf("data:image/webp") !== 0) {
+            dataUrl = canvas.toDataURL("image/jpeg", attempts[i].quality);
+          }
+          result = dataUrl;
+          if (dataUrl.length <= 1400000) break;
         }
-        done(dataUrl);
+
+        done(result);
       };
 
       image.onerror = function () {
@@ -480,6 +491,9 @@
 
       mediaMessage("");
       panel.hidden = false;
+      if (panel.scrollIntoView) panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      var urlField = document.getElementById("mediaUrl");
+      if (urlField) urlField.focus();
     }
 
     function rememberCaret() {

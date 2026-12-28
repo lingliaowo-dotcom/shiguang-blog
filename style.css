@@ -502,6 +502,21 @@ h4 {
   text-align: center;
 }
 
+.article-body .media-figure .media-error {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--accent);
+  border-radius: 9px;
+  font-size: 13px;
+  color: var(--accent);
+  text-align: center;
+}
+
+.article-body .media-figure[data-broken="1"] img,
+.article-body .media-figure[data-broken="1"] video {
+  display: none;
+}
+
 .article-body strong {
   font-weight: 600;
 }

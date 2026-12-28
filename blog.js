@@ -374,6 +374,25 @@
       '<footer class="article-foot"><div class="post-nav"><a href="index.html" class="prev">' +
       "<span>返回</span><strong>全部文章</strong></a>" +
       '<a href="admin.html" class="next"><span>内容管理</span><strong>新增或删除文章</strong></a></div></footer>';
+
+    bindMediaFallback(host);
+  }
+
+  /* 图片/视频加载失败时给出可见提示，避免出现空白区域 */
+  function bindMediaFallback(scope) {
+    var media = scope.querySelectorAll(".media-figure img, .media-figure video");
+    for (var i = 0; i < media.length; i++) {
+      media[i].addEventListener("error", function () {
+        var figure = this.closest(".media-figure");
+        if (!figure || figure.getAttribute("data-broken") === "1") return;
+        figure.setAttribute("data-broken", "1");
+
+        var note = document.createElement("p");
+        note.className = "media-error";
+        note.textContent = "媒体加载失败：链接可能失效或不允许外链，请换一个地址";
+        figure.appendChild(note);
+      });
+    }
   }
 
   /* ---------- 管理页 ---------- */

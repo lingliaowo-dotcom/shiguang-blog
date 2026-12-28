@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾光手记 · 关于设计、代码与日常</title>
+<meta name="description" content="拾光手记：关于产品设计、前端工程与日常观察的写作空间。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-dot"></span>
+      <span class="brand-name">拾光手记</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="active">首页</a>
+      <a href="index.html#posts">文章</a>
+      <a href="about.html">关于</a>
+      <a href="admin.html">管理</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅主题">
+      <span class="icon-sun">☀</span><span class="icon-moon">☾</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">2026 · 冬</p>
+    <h1>写下那些<br><em>值得再看一次</em>的东西。</h1>
+    <p class="lede">关于界面与留白、代码与边界，以及城市里容易被忽略的片刻。不定期更新，尽量诚实。</p>
+  </section>
+
+  <section class="featured" id="featured"></section>
+
+  <section class="posts-section" id="posts">
+    <div class="section-head">
+      <h2>全部文章</h2>
+      <div class="filters" id="filters"></div>
+    </div>
+
+    <div class="post-list" id="postList"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> 拾光手记 · 由个人维护</span>
+    <span>写于杭州 · <a href="about.html">关于本站</a> · <a href="admin.html">文章管理</a></span>
+  </div>
+</footer>
+
+<script src="posts-data.js"></script>
+<script src="blog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

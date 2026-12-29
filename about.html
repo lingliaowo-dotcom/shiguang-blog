@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>关于 · 拾光手记</title>
 <meta name="description" content="关于拾光手记与作者林墨白：写作背景、主题、时间线与联系方式。">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -77,30 +77,12 @@
     </div>
   </section>
 
-  <section class="section-block" id="timeline">
-    <h2>时间线</h2>
-    <ol class="timeline">
-      <li>
-        <span class="timeline-year">2026</span>
-        <h3>重新开始写字</h3>
-        <p>把停了很久的写作捡回来，用更慢的节奏、更诚实的态度，重新做一个长期更新的地方。</p>
-      </li>
-      <li>
-        <span class="timeline-year">2023</span>
-        <h3>独立设计</h3>
-        <p>开始独立承接产品设计项目，第一次完整地从调研走到上线，也第一次认真面对「自己决定」的重量。</p>
-      </li>
-      <li>
-        <span class="timeline-year">2019</span>
-        <h3>首次写博客</h3>
-        <p>用最简陋的模板搭了第一个站点，写前端笔记。那些文章很幼稚，但让我确认了一件事：写下来，才会真的想清楚。</p>
-      </li>
-    </ol>
-  </section>
+  
+  
 
   <section class="section-block" id="contact">
     <h2>联系方式</h2>
-    <p>想聊设计、聊写作，或者只是想打个招呼，可以在微博或 GitHub 找到我。新文章也会同步在订阅里更新。</p>
+    <p>想聊设计、聊写作，或者只是想打个招呼，可以在微博或 GitHub 找到我。</p>
 
     <div class="contact-list">
       <a class="contact-item" href="https://github.com/lingliaowo-dotcom" target="_blank" rel="noopener noreferrer">
@@ -118,25 +100,7 @@
         </svg>
         <span>微博</span>
       </a>
-      <a class="contact-item" href="#subscribe">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path d="M5 5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"></path>
-          <path d="M14 3v5h5"></path>
-          <path d="M8.5 13.5h7M8.5 17h4.5"></path>
-        </svg>
-        <span>RSS</span>
-      </a>
     </div>
-  </section>
-
-  <section class="subscribe" id="subscribe">
-    <h2>订阅更新</h2>
-    <p>不定期推送新文章，不营销、不转卖邮箱，随时可以退订。</p>
-    <form id="subscribeForm" novalidate>
-      <input id="subscribeEmail" type="email" placeholder="你的邮箱地址" aria-label="邮箱地址" required>
-      <button class="btn-solid" type="submit">订阅</button>
-    </form>
-    <p class="subscribe-note" id="subscribeNote">留个邮箱，新文章写好了告诉你。</p>
   </section>
 
 </main>
@@ -149,26 +113,5 @@
 </footer>
 
 <script src="app.js"></script>
-<script>
-(function () {
-  var form = document.getElementById("subscribeForm");
-  var email = document.getElementById("subscribeEmail");
-  var note = document.getElementById("subscribeNote");
-  if (!form) return;
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    var value = (email.value || "").trim();
-    if (!value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      note.textContent = "邮箱格式好像不对，再检查一下？";
-      note.classList.add("is-error");
-      return;
-    }
-    note.classList.remove("is-error");
-    note.textContent = "已收到 " + value + "，新文章写好了会通知你。";
-    email.value = "";
-  });
-})();
-</script>
 </body>
 </html>

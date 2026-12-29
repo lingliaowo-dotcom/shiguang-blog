@@ -60,6 +60,11 @@
     return /^(https?:\/\/|data:image\/|data:video\/)/i.test(url) ? url : "";
   }
 
+  /* 说明文字会写进 ![说明](链接) 结构，先清理方括号和换行，避免解析被截断 */
+  function safeCaption(value) {
+    return String(value || "").replace(/[\[\]\r\n]/g, " ").replace(/\s+/g, " ").trim();
+  }
+
   function mediaHtml(kind, src, caption) {
     var cap = caption ? "<figcaption>" + escapeHtml(caption) + "</figcaption>" : "";
     if (kind === "video") {
@@ -552,7 +557,7 @@
         var file = this.files && this.files[0];
         if (!file) return;
 
-        var caption = document.getElementById("mediaCaption").value.trim();
+        var caption = safeCaption(document.getElementById("mediaCaption").value);
 
         if (mediaMode === "image") {
           if (file.type.indexOf("image/") !== 0) {
@@ -599,7 +604,7 @@
       document.getElementById("mediaInsertUrl").addEventListener("click", function () {
         var urlInput = document.getElementById("mediaUrl");
         var url = urlInput.value.trim();
-        var caption = document.getElementById("mediaCaption").value.trim();
+        var caption = safeCaption(document.getElementById("mediaCaption").value);
 
         if (!url) {
           mediaMessage("请填写图片或视频链接");
@@ -616,6 +621,22 @@
       });
     }
 
+    var confirmTimer = null;
+
+    /* 取消所有待确认的删除按钮，避免切到别的文章后仍停留在确认态 */
+    function resetDeleteButtons() {
+      if (confirmTimer) {
+        clearTimeout(confirmTimer);
+        confirmTimer = null;
+      }
+      var pending = host.querySelectorAll('button[data-action][data-confirm="1"]');
+      for (var i = 0; i < pending.length; i++) {
+        pending[i].removeAttribute("data-confirm");
+        pending[i].textContent = "删除";
+        pending[i].classList.remove("danger");
+      }
+    }
+
     host.addEventListener("click", function (event) {
       var button = event.target.closest("button[data-action]");
       if (!button) return;
@@ -625,6 +646,7 @@
       if (!id) return;
 
       if (button.getAttribute("data-confirm") === "1") {
+        resetDeleteButtons();
         var title = "";
         getAllPosts().forEach(function (post) {
           if (post.id === id) title = post.title;
@@ -636,9 +658,14 @@
         return;
       }
 
+      resetDeleteButtons();
       button.setAttribute("data-confirm", "1");
       button.textContent = "确认删除";
       button.classList.add("danger");
+      confirmTimer = setTimeout(function () {
+        confirmTimer = null;
+        resetDeleteButtons();
+      }, 4000);
     });
   }
 

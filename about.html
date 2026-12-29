@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>关于 · 拾光手记</title>
-<meta name="description" content="关于拾光手记：一个记录设计、工程与日常观察的个人博客。">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="关于拾光手记与作者林墨白：写作背景、主题、时间线与联系方式。">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -19,6 +19,7 @@
       <a href="index.html">首页</a>
       <a href="index.html#posts">文章</a>
       <a href="about.html" class="active">关于</a>
+      <a href="admin.html">管理</a>
     </nav>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅主题">
       <span class="icon-sun">☀</span><span class="icon-moon">☾</span>
@@ -26,53 +27,152 @@
   </div>
 </header>
 
-<main class="wrap">
-  <section class="about">
-    <span class="tag">关于本站</span>
-    <h1>一个不着急的地方</h1>
+<main class="wrap about-page">
 
-    <p>拾光手记是我用来存放长期思考的地方。这里没有热点、没有速览、没有"十分钟学会"，只有一些被反复改过几遍、确认仍然成立的判断。</p>
-
-    <p>写作的起点其实很普通：我发现自己在会议里说过的很多话，过两周就忘了；而那些真正影响我做决定的想法，往往来自某次深夜的笔记。既然要写，不如写在一个能被自己重新读到的地方。</p>
-
-    <h2>这里写什么</h2>
-
-    <p>大致三件事：一是界面与体验，尤其是那些"不说出来就没人注意"的细节；二是工程实践，关于边界、可维护性和长期成本；三是一些城市与日常的观察，它们和工作没有直接关系，但决定了工作之外的我是什么样的人。</p>
-
-    <div class="about-grid">
-      <div class="about-card">
-        <h3>设计</h3>
-        <p>动效、排版、留白，以及界面的语气。</p>
-      </div>
-      <div class="about-card">
-        <h3>工程</h3>
-        <p>抽象、边界、可预测性，和重构的时机。</p>
-      </div>
-      <div class="about-card">
-        <h3>随笔</h3>
-        <p>城市、通勤、便利店，和被忽略的片刻。</p>
+  <section class="about-hero">
+    <div class="about-hero-text">
+      <p class="eyebrow">关于 · 作者</p>
+      <h1>林墨白</h1>
+      <p class="intro">产品设计师，做过几年前端。白天在界面和流程里打转，晚上把想不明白的事情写成字。相信克制比表达更难，也相信值得留下的判断都经得起重读。</p>
+      <div class="about-actions">
+        <a class="btn-solid" href="#subscribe">订阅更新</a>
+        <a class="btn-outline" href="index.html#posts">看看文章</a>
       </div>
     </div>
 
-    <h2>更新节奏</h2>
-
-    <p>不设固定的更新频率。写得出来才发，写完会放两周再读一遍，如果那时候还觉得它值得存在，才会出现在首页。所以这里的文章数量大概会一直很少。</p>
-
-    <h2>关于我</h2>
-
-    <p>一名常驻杭州的产品设计师，做过几年前端。相信好的产品是"解释得清楚的"，也相信克制比表达更难。如果你也想聊聊这些，欢迎来信。</p>
-
-    <p><a href="index.html" class="read-more">← 回到首页看看文章</a></p>
+    <div class="avatar-shell" aria-hidden="true">
+      <span class="avatar-ring outer"></span>
+      <span class="avatar-ring inner"></span>
+      <span class="avatar-core">墨白</span>
+    </div>
   </section>
+
+  <section class="section-block" id="about-here">
+    <h2>关于这里</h2>
+    <p>拾光手记是我用来存放长期思考的地方。没有热点、没有速览、没有「十分钟学会」，只有一些被反复改过几遍、确认仍然成立的判断。</p>
+    <p>写作的起点很普通：我发现自己在会议里说过的很多话，过两周就忘了；而真正影响我做决定的想法，往往来自某次深夜的笔记。既然要写，不如写在一个能被自己重新读到的地方。</p>
+  </section>
+
+  <section class="section-block" id="topics">
+    <h2>写些什么</h2>
+    <p>大致四件事。它们和工作未必都有关，但拼在一起，才是完整的我。</p>
+
+    <div class="topic-grid">
+      <article class="topic-card">
+        <span class="topic-num">01</span>
+        <h3>城市日常</h3>
+        <p>通勤路上、便利店灯光、旧小区的窗。记录那些不写下来就会消失的片刻。</p>
+      </article>
+      <article class="topic-card">
+        <span class="topic-num">02</span>
+        <h3>读书笔记</h3>
+        <p>读完一本才写，不追数量。更在意书里哪句话真的改变了我看事情的角度。</p>
+      </article>
+      <article class="topic-card">
+        <span class="topic-num">03</span>
+        <h3>设计思考</h3>
+        <p>动效、排版、留白与界面的语气，尤其是那些「不说出来就没人注意」的细节。</p>
+      </article>
+      <article class="topic-card">
+        <span class="topic-num">04</span>
+        <h3>随笔杂记</h3>
+        <p>没有归类的想法：关于职业、关于耐心，也关于为什么有些事值得慢一点。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block" id="timeline">
+    <h2>时间线</h2>
+    <ol class="timeline">
+      <li>
+        <span class="timeline-year">2026</span>
+        <h3>重新开始写字</h3>
+        <p>把停了很久的写作捡回来，用更慢的节奏、更诚实的态度，重新做一个长期更新的地方。</p>
+      </li>
+      <li>
+        <span class="timeline-year">2023</span>
+        <h3>独立设计</h3>
+        <p>开始独立承接产品设计项目，第一次完整地从调研走到上线，也第一次认真面对「自己决定」的重量。</p>
+      </li>
+      <li>
+        <span class="timeline-year">2019</span>
+        <h3>首次写博客</h3>
+        <p>用最简陋的模板搭了第一个站点，写前端笔记。那些文章很幼稚，但让我确认了一件事：写下来，才会真的想清楚。</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section-block" id="contact">
+    <h2>联系方式</h2>
+    <p>想聊设计、聊写作，或者只是想打个招呼，可以在微博或 GitHub 找到我。新文章也会同步在订阅里更新。</p>
+
+    <div class="contact-list">
+      <a class="contact-item" href="https://github.com/lingliaowo-dotcom" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.88 1.52 2.32 1.08 2.88.82.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path>
+        </svg>
+        <span>GitHub</span>
+      </a>
+      <a class="contact-item" href="https://weibo.com/u/1748313592" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="10.5" cy="13.5" r="6.5"></circle>
+          <circle cx="10.5" cy="13.5" r="2.6"></circle>
+          <path d="M17.5 3.5c2 0.6 3.4 2 4 4"></path>
+          <path d="M17 7c1.1 0.4 1.9 1.1 2.3 2.2"></path>
+        </svg>
+        <span>微博</span>
+      </a>
+      <a class="contact-item" href="#subscribe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M5 5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"></path>
+          <path d="M14 3v5h5"></path>
+          <path d="M8.5 13.5h7M8.5 17h4.5"></path>
+        </svg>
+        <span>RSS</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="subscribe" id="subscribe">
+    <h2>订阅更新</h2>
+    <p>不定期推送新文章，不营销、不转卖邮箱，随时可以退订。</p>
+    <form id="subscribeForm" novalidate>
+      <input id="subscribeEmail" type="email" placeholder="你的邮箱地址" aria-label="邮箱地址" required>
+      <button class="btn-solid" type="submit">订阅</button>
+    </form>
+    <p class="subscribe-note" id="subscribeNote">留个邮箱，新文章写好了告诉你。</p>
+  </section>
+
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <span>© <span id="year">2026</span> 拾光手记 · 由个人维护</span>
-    <span>写于杭州 · 由静态页面构建</span>
+    <span>写于杭州 · <a href="about.html">关于本站</a> · <a href="admin.html">文章管理</a></span>
   </div>
 </footer>
 
 <script src="app.js"></script>
+<script>
+(function () {
+  var form = document.getElementById("subscribeForm");
+  var email = document.getElementById("subscribeEmail");
+  var note = document.getElementById("subscribeNote");
+  if (!form) return;
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var value = (email.value || "").trim();
+    if (!value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      note.textContent = "邮箱格式好像不对，再检查一下？";
+      note.classList.add("is-error");
+      return;
+    }
+    note.classList.remove("is-error");
+    note.textContent = "已收到 " + value + "，新文章写好了会通知你。";
+    email.value = "";
+  });
+})();
+</script>
 </body>
 </html>
